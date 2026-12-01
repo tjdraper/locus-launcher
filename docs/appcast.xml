@@ -3,6 +3,16 @@
     <channel>
         <title>Locus Launcher</title>
         <item>
+            <title>2026.2</title>
+            <pubDate>Tue, 01 Dec 2026 09:10:49 -0600</pubDate>
+            <link>https://github.com/tjdraper/locus-launcher</link>
+            <sparkle:version>2026.2</sparkle:version>
+            <sparkle:shortVersionString>2026.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:releaseNotesLink>https://tjdraper.github.io/locus-launcher/LocusLauncher-2026.2.md</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/tjdraper/locus-launcher/releases/download/v2026.2/LocusLauncher-2026.2.zip" length="3607222" type="application/octet-stream" sparkle:edSignature="lNbrnAr0eWVy/rGT8G5y+wVOCaQej8ybHZ3pTIKvDSI+4mYbXS54gWEIBB9ulrFTCwbD7Q0i0GFU4Np5xCYmAg=="/>
+        </item>
+        <item>
             <title>2026.1</title>
             <pubDate>Tue, 29 Sep 2026 14:50:39 -0500</pubDate>
             <link>https://github.com/tjdraper/locus-launcher</link>
@@ -32,15 +42,6 @@
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
             <sparkle:releaseNotesLink>https://tjdraper.github.io/locus-launcher/LocusLauncher-2026.0.3.md</sparkle:releaseNotesLink>
             <enclosure url="https://github.com/tjdraper/locus-launcher/releases/download/v2026.0.3/LocusLauncher-2026.0.3.zip" length="2540139" type="application/octet-stream" sparkle:edSignature="T92zH9ym6EAdYUvUaOnPOvMVNh3xillnwcmVX188JyK99l2TVYJpGaNpG9xkHVKegddgvNQgLDKv+E2bW2i5DA=="/>
-        </item>
-        <item>
-            <title>2026.0.2</title>
-            <pubDate>Thu, 17 Sep 2026 16:24:15 -0500</pubDate>
-            <link>https://github.com/tjdraper/locus-launcher</link>
-            <sparkle:version>2026.0.2</sparkle:version>
-            <sparkle:shortVersionString>2026.0.2</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/tjdraper/locus-launcher/releases/download/v2026.0.2/LocusLauncher-2026.0.2.zip" length="2540122" type="application/octet-stream" sparkle:edSignature="e9p2fqFZDgAxDIVbW9JP4mejvf8JjGdiw2Ggsw/uDhPcE8pUgDOO9oipvPMAT7ktXLuilbxXHN1n3nwFFs5kAQ=="/>
         </item>
     </channel>
 </rss>
