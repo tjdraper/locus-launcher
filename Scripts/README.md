@@ -75,6 +75,16 @@ If the key isn't set up yet:
 
 To keep the item somewhere else, set `LOCUS_ASC_OP_ITEM` to its reference, such as `op://Work/Some Other Item`.
 
+#### Saving the key in the Keychain
+
+A Mac that runs the scripts unattended, where nobody is there to answer the 1Password prompt, can keep the key in its Keychain instead. Save it once:
+
+```
+xcrun notarytool store-credentials BuzzingPixelNotary --key AuthKey_<Key ID>.p8 --key-id <Key ID> --issuer <Issuer ID>
+```
+
+From then on the scripts use the saved key and skip 1Password. Any app's scripts can use it with `--keychain-profile BuzzingPixelNotary`. To save it under another name, set `LOCUS_NOTARY_PROFILE` to that name.
+
 ### Sparkle signing key
 
 Already generated and stored in the login Keychain. Its public half is `SUPublicEDKey` in `LocusLauncher/SupportingFiles/Info.plist`.
