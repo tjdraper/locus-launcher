@@ -187,8 +187,7 @@ final class AppBrowseHeaderRowView: NSTableRowView {
         super.init(frame: frameRect)
         identifier = Self.identifier
         glass.cornerRadius = 0
-        // Plain glass lets the rows underneath read through too clearly behind the letter.
-        glass.tintColor = NSColor.windowBackgroundColor.withAlphaComponent(0.4)
+        tintGlass()
         glass.frame = bounds
         glass.autoresizingMask = [.width, .height]
         glass.isHidden = true
@@ -208,5 +207,18 @@ final class AppBrowseHeaderRowView: NSTableRowView {
 
     override func drawBackground(in _: NSRect) {
         // The group row style's own background would cover the panel's glass.
+    }
+
+    override func viewDidChangeEffectiveAppearance() {
+        super.viewDidChangeEffectiveAppearance()
+        tintGlass()
+    }
+
+    /// Plain glass lets the rows underneath read through too clearly behind the letter. The glass
+    /// keeps the tint's light or dark value from when it's set, so it's set again on each switch.
+    private func tintGlass() {
+        effectiveAppearance.performAsCurrentDrawingAppearance {
+            glass.tintColor = NSColor(cgColor: NSColor.windowBackgroundColor.withAlphaComponent(0.4).cgColor)
+        }
     }
 }

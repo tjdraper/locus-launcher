@@ -1,4 +1,5 @@
 import AppKit
+import Observation
 
 /// Owns the browse table: fills it from the list, keeps one app selected, and runs actions on apps
 /// from clicks, the keyboard and the actions menu. It outlives the SwiftUI view, so the selection
@@ -11,10 +12,22 @@ final class AppBrowseTableController: NSObject, NSTableViewDataSource, NSTableVi
     private weak var tableView: AppBrowseTableView?
     private var actionsMenu: AppActionsMenu?
     private weak var actionsMenuCell: AppBrowseCellView?
+    private var iconRedraws: Task<Void, Never>?
 
     init(icons: AppIconCache, onAction: @escaping (AppAction, IndexedApp) -> Void) {
         self.icons = icons
         self.onAction = onAction
+        super.init()
+        iconRedraws = Task { [weak self] in
+            for await _ in Observations({ icons.appearance }).dropFirst() {
+                guard let self else { return }
+                tableView?.reloadData(forRowIndexes: IndexSet(integersIn: 0 ..< list.rows.count), columnIndexes: [0])
+            }
+        }
+    }
+
+    isolated deinit {
+        iconRedraws?.cancel()
     }
 
     func makeScrollView() -> NSScrollView {
