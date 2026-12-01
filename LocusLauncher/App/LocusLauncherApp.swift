@@ -3,9 +3,13 @@ import SwiftUI
 @main
 struct LocusLauncherApp: App {
     @NSApplicationDelegateAdaptor private var appDelegate: AppDelegate
+    @State private var isMenuBarIconInserted = true
 
     var body: some Scene {
-        MenuBarExtra {
+        // Without an isInserted binding, SwiftUI quits a menu-bar-only app when the user Cmd-drags
+        // its icon out of the menu bar. The launcher is used through its hot key, so it should
+        // keep running.
+        MenuBarExtra(isInserted: $isMenuBarIconInserted) {
             MenuBarMenu(
                 launcherPanel: appDelegate.launcherPanel,
                 settings: appDelegate.settings,
